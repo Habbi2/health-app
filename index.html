@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#5B8C5A">
+    <meta name="description" content="Herramientas gratuitas de terapia cognitivo-conductual - sin registro, sin rastreo, solo ayuda.">
+    <title>MindLeaf - Herramientas de Bienestar TCC</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%BF%3C/text%3E%3C/svg%3E">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #5B8C5A;
+            --primary-dark: #4A7249;
+            --primary-light: #7BA87A;
+            --secondary: #E8B86D;
+            --accent: #6B9BD1;
+            --bg: linear-gradient(135deg, #f5f7fa 0%, #e8f5e9 50%, #f1f8e9 100%);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text: #2c3e50;
+            --text-light: #5a6c7d;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --shadow-lg: 0 8px 40px rgba(0,0,0,0.12);
+            --radius: 20px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            background-attachment: fixed;
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .app-wrapper {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 20px 40px;
+            box-shadow: var(--shadow-lg);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 40px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .nav-bar {
+            background: white;
+            padding: 15px 40px;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 85px;
+            z-index: 999;
+        }
+
+        .nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .nav-content::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-btn {
+            padding: 12px 24px;
+            border: none;
+            background: transparent;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .nav-btn:hover {
+            background: #f0f4f0;
+            color: var(--primary);
+        }
+
+        .nav-btn.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 15px rgba(91, 140, 90, 0.3);
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 35px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .card-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card-desc {
+            font-size: 16px;
+            color: var(--text-light);
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(91, 140, 90, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(91, 140, 90, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f0f4f0;
+            color: var(--primary-dark);
+        }
+
+        .btn-secondary:hover {
+            background: #e0e8e0;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        .home-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .welcome-card {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .welcome-card h2 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .welcome-card p {
+            font-size: 18px;
+            opacity: 0.95;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .streak-card {
+            background: linear-gradient(135deg, #E8B86D 0%, #d4a85f 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .streak-info h3 {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .streak-number {
+            font-size: 56px;
+            font-weight: 800;
+        }
+
+        .quick-tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+        }
+
+        .quick-tool {
+            background: white;
+            border-radius: 16px;
+            padding: 30px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+            border: 2px solid transparent;
+        }
+
+        .quick-tool:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+
+        .quick-tool .icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .quick-tool h3 {
+            font-size: 16px;
+            color: var(--text);
+        }
+
+        .breathing-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 60px 20px;
+        }
+
+        .breathing-circle {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--primary-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 700;
+            color: white;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(107, 155, 209, 0.4);
+            transition: transform 0.1s linear;
+        }
+
+        .breathing-text {
+            margin-top: 60px;
+            font-size: 24px;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .breathing-controls {
+            display: flex;
+            gap: 15px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .technique-btn {
+            padding: 12px 24px;
+            border: 2px solid #e0e8e0;
+            background: white;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .technique-btn:hover, .technique-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .grounding-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .grounding-step {
+            display: none;
+        }
+
+        .grounding-step.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .grounding-number {
+            font-size: 80px;
+            font-weight: 800;
+            color: var(--primary);
+            text-align: center;
+            line-height: 1;
+        }
+
+        .grounding-prompt {
+            font-size: 24px;
+            text-align: center;
+            color: var(--text);
+            margin: 20px 0 30px;
+            font-weight: 500;
+        }
+
+        .grounding-inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .grounding-input {
+            padding: 16px 20px;
+            border: 2px solid #e0e8e0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .grounding-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(91, 140, 90, 0.1);
+        }
+
+        .grounding-progress {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .progress-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #e0e8e0;
+            transition: all 0.3s ease;
+        }
+
+        .progress-dot.active {
+            background: var(--primary);
+            transform: scale(1.2);
+        }
+
+        .grounding-complete {
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .grounding-complete .icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .grounding-complete h3 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+        }
+
+        .thought-textarea {
+            width: 100%;
+            padding: 20px;
+            border: 2px solid #e0e8e0;
+            border-radius: 12px;
+            font-size: 16px;
+            resize: vertical;
+            min-height: 120px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .thought-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(91, 140, 90, 0.1);
+        }
+
+        .question-card {
+            background: linear-gradient(135deg, #f8faf8 0%, #f0f4f0 100%);
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .question-card h4 {
+            font-size: 18px;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+        }
+
+        .reframe-result {
+            display: none;
+            background: linear-gradient(135deg, #e8f4fd 0%, #f0f8ff 100%);
+            padding: 35px;
+            border-radius: var(--radius);
+        }
+
+        .reframe-result.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .mood-selector {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .mood-option {
+            text-align: center;
+            cursor: pointer;
+            padding: 20px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            background: white;
+            box-shadow: var(--shadow);
+            min-width: 100px;
+        }
+
+        .mood-option:hover {
+            transform: scale(1.1);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .mood-option.selected {
+            background: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .mood-option.selected .mood-label {
+            color: white;
+        }
+
+        .mood-emoji {
+            font-size: 56px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .mood-label {
+            font-size: 14px;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .mood-chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: 200px;
+            padding: 30px;
+            background: linear-gradient(135deg, #f8faf8 0%, #f0f4f0 100%);
+            border-radius: 16px;
+            gap: 15px;
+        }
+
+        .mood-bar {
+            flex: 1;
+            max-width: 80px;
+            background: linear-gradient(to top, var(--primary), var(--primary-light));
+            border-radius: 12px 12px 0 0;
+            min-height: 30px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .mood-bar:hover {
+            opacity: 0.8;
+        }
+
+        .mood-bar::after {
+            content: attr(data-emoji);
+            position: absolute;
+            bottom: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 20px;
+        }
+
+        .gratitude-layout {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .jar-section {
+            text-align: center;
+        }
+
+        .jar-visual {
+            width: 220px;
+            height: 280px;
+            margin: 0 auto 25px;
+            background: linear-gradient(135deg, #E8B86D 0%, #f0d4a0 100%);
+            border-radius: 30px 30px 60px 60px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(232, 184, 109, 0.3);
+        }
+
+        .jar-fill {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            transition: height 0.8s ease;
+            opacity: 0.9;
+        }
+
+        .jar-label {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: 700;
+            font-size: 22px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .gratitude-count {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .gratitude-list {
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .gratitude-item {
+            background: white;
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .worry-step {
+            display: none;
+            text-align: center;
+            padding: 30px 0;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .worry-step.active {
+            display: block;
+        }
+
+        .worry-question {
+            font-size: 28px;
+            margin-bottom: 30px;
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .worry-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .worry-btn-large {
+            padding: 25px 45px;
+            font-size: 18px;
+            border-radius: 16px;
+        }
+
+        .worry-result-box {
+            background: linear-gradient(135deg, #f8faf8 0%, #f0f4f0 100%);
+            padding: 35px;
+            border-radius: 20px;
+            margin-top: 25px;
+            text-align: left;
+        }
+
+        .worry-action-list {
+            margin-top: 20px;
+        }
+
+        .worry-action-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #e0e8e0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 17px;
+        }
+
+        .distortion-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .distortion-card {
+            background: linear-gradient(135deg, #f8f4fd 0%, #f0e8f8 100%);
+            padding: 30px;
+            border-radius: 20px;
+            border-left: 5px solid #9b7cb6;
+        }
+
+        .distortion-name {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 12px;
+        }
+
+        .distortion-example {
+            font-style: italic;
+            color: var(--text-light);
+            font-size: 16px;
+            padding: 15px;
+            background: rgba(255,255,255,0.6);
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .distortion-fix {
+            font-size: 15px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .quiz-btn {
+            padding: 18px;
+            border: 2px solid #e0e8e0;
+            background: white;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .quiz-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: #f8faf8;
+        }
+
+        .quiz-btn.correct {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .quiz-btn.wrong {
+            background: #e74c3c;
+            color: white;
+            border-color: #e74c3c;
+        }
+
+        .quiz-btn:disabled {
+            cursor: not-allowed;
+        }
+
+        .footer {
+            background: var(--text);
+            color: rgba(255,255,255,0.8);
+            text-align: center;
+            padding: 40px;
+            font-size: 14px;
+        }
+
+        .footer p {
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .header { padding: 15px 20px; }
+            .header h1 { font-size: 22px; }
+            .nav-bar { padding: 10px 20px; top: 72px; }
+            .nav-btn { padding: 10px 18px; font-size: 14px; }
+            .main-content { padding: 20px; }
+            .card { padding: 25px; }
+            .welcome-card h2 { font-size: 26px; }
+            .home-grid { grid-template-columns: 1fr; }
+            .two-column { grid-template-columns: 1fr; }
+            .gratitude-layout { grid-template-columns: 1fr; }
+            .breathing-circle { width: 220px; height: 220px; font-size: 22px; }
+            .grounding-number { font-size: 60px; }
+            .mood-selector { gap: 10px; }
+            .mood-option { padding: 15px; min-width: 70px; }
+            .mood-emoji { font-size: 36px; }
+            .distortion-grid { grid-template-columns: 1fr; }
+            .quiz-options { grid-template-columns: 1fr; }
+        }
+
+        .hidden { display: none !important; }
+        .text-center { text-align: center; }
+        .mt-1 { margin-top: 10px; }
+        .mt-2 { margin-top: 20px; }
+        .mt-3 { margin-top: 30px; }
+        .mb-1 { margin-bottom: 10px; }
+        .mb-2 { margin-bottom: 20px; }
+
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #f0f4f0; }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary-dark); }
+    </style>
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <span class="logo">🌿</span>
+                <div>
+                    <h1>MindLeaf</h1>
+                    <p>Tu compañero de TCC — Sin registro, sin rastreo, solo ayuda</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav-bar">
+            <div class="nav-content">
+                <button class="nav-btn active" data-section="home">
+                    <span>🏠</span> Inicio
+                </button>
+                <button class="nav-btn" data-section="breathe">
+                    <span>🫁</span> Respirar
+                </button>
+                <button class="nav-btn" data-section="grounding">
+                    <span>🌍</span> Anclaje
+                </button>
+                <button class="nav-btn" data-section="thoughts">
+                    <span>💭</span> Pensamientos
+                </button>
+                <button class="nav-btn" data-section="mood">
+                    <span>😊</span> Ánimo
+                </button>
+                <button class="nav-btn" data-section="gratitude">
+                    <span>🙏</span> Gratitud
+                </button>
+                <button class="nav-btn" data-section="worry">
+                    <span>🌳</span> Árbol
+                </button>
+                <button class="nav-btn" data-section="learn">
+                    <span>📚</span> Aprender
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- HOME SECTION -->
+            <section id="home" class="section active">
+                <div class="home-grid">
+                    <div class="card welcome-card">
+                        <h2>Bienvenido a MindLeaf 🌱</h2>
+                        <p>Herramientas de TCC basadas en evidencia para ayudarte a sentirte mejor. Tus datos permanecen en tu dispositivo—completamente privado.</p>
+                    </div>
+
+                    <div class="card streak-card">
+                        <div class="streak-info">
+                            <h3>Tu Racha</h3>
+                            <p>Días usando MindLeaf</p>
+                        </div>
+                        <div class="streak-number" id="streakNumber">0</div>
+                    </div>
+
+                    <div class="card">
+                        <h3 style="font-size: 20px; margin-bottom: 20px; color: var(--text);">Herramientas Rápidas</h3>
+                        <div class="quick-tools-grid">
+                            <div class="quick-tool" onclick="navigateTo('breathe')">
+                                <span class="icon">🫁</span>
+                                <h3>Respirar</h3>
+                            </div>
+                            <div class="quick-tool" onclick="navigateTo('grounding')">
+                                <span class="icon">🌍</span>
+                                <h3>5-4-3-2-1</h3>
+                            </div>
+                            <div class="quick-tool" onclick="navigateTo('thoughts')">
+                                <span class="icon">💭</span>
+                                <h3>Reformular</h3>
+                            </div>
+                            <div class="quick-tool" onclick="navigateTo('mood')">
+                                <span class="icon">😊</span>
+                                <h3>Registrar</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h4 style="font-size: 18px; color: var(--primary); margin-bottom: 15px;">💡 Consejo del Día</h4>
+                        <p id="dailyTip" style="font-size: 17px; color: var(--text); line-height: 1.7;">Cargando...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BREATHING SECTION -->
+            <section id="breathe" class="section">
+                <div class="card">
+                    <h2 class="card-title"><span>🫁</span> Ejercicio de Respiración</h2>
+                    <p class="card-desc">Sigue el círculo. Inhala mientras se expande, mantén, luego exhala mientras se contrae. Esto activa la respuesta de relajación de tu cuerpo.</p>
+                    
+                    <div class="breathing-container">
+                        <div class="breathing-circle" id="breathingCircle">
+                            <span id="breathingText">¿Listo?</span>
+                        </div>
+                        <div class="breathing-text" id="breathingInstruction">Presiona iniciar para comenzar</div>
+                    </div>
+
+                    <div style="text-align: center;">
+                        <button class="btn btn-primary" style="padding: 16px 40px; font-size: 18px;" id="startBreathing" onclick="startBreathing()">
+                            Iniciar Respiración
+                        </button>
+                    </div>
+
+                    <div class="breathing-controls">
+                        <button class="technique-btn active" data-pattern="4-4-4" onclick="setBreathingPattern('4-4-4')">Respiración Caja (4-4-4)</button>
+                        <button class="technique-btn" data-pattern="4-7-8" onclick="setBreathingPattern('4-7-8')">Relajación (4-7-8)</button>
+                        <button class="technique-btn" data-pattern="6-0-6" onclick="setBreathingPattern('6-0-6')">Calma (6-6)</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- GROUNDING SECTION -->
+            <section id="grounding" class="section">
+                <div class="card grounding-container">
+                    <h2 class="card-title"><span>🌍</span> Técnica de Anclaje 5-4-3-2-1</h2>
+                    <p class="card-desc">Usa tus sentidos para volver al momento presente. Una técnica poderosa para la ansiedad y el pánico.</p>
+
+                    <div class="grounding-step active" data-step="5">
+                        <div class="grounding-number">5</div>
+                        <p class="grounding-prompt">Nombra 5 cosas que puedas VER</p>
+                        <div class="grounding-inputs">
+                            <input type="text" class="grounding-input" placeholder="1." data-index="0">
+                            <input type="text" class="grounding-input" placeholder="2." data-index="1">
+                            <input type="text" class="grounding-input" placeholder="3." data-index="2">
+                            <input type="text" class="grounding-input" placeholder="4." data-index="3">
+                            <input type="text" class="grounding-input" placeholder="5." data-index="4">
+                        </div>
+                        <button class="btn btn-primary btn-full" onclick="nextGroundingStep(4)">Continuar →</button>
+                    </div>
+
+                    <div class="grounding-step" data-step="4">
+                        <div class="grounding-number">4</div>
+                        <p class="grounding-prompt">Nombra 4 cosas que puedas TOCAR o SENTIR</p>
+                        <div class="grounding-inputs">
+                            <input type="text" class="grounding-input" placeholder="1." data-index="0">
+                            <input type="text" class="grounding-input" placeholder="2." data-index="1">
+                            <input type="text" class="grounding-input" placeholder="3." data-index="2">
+                            <input type="text" class="grounding-input" placeholder="4." data-index="3">
+                        </div>
+                        <div style="display: flex; gap: 12px;">
+                            <button class="btn btn-secondary" style="flex: 1;" onclick="prevGroundingStep(5)">← Atrás</button>
+                            <button class="btn btn-primary" style="flex: 2;" onclick="nextGroundingStep(3)">Continuar →</button>
+                        </div>
+                    </div>
+
+                    <div class="grounding-step" data-step="3">
+                        <div class="grounding-number">3</div>
+                        <p class="grounding-prompt">Nombra 3 cosas que puedas OÍR</p>
+                        <div class="grounding-inputs">
+                            <input type="text" class="grounding-input" placeholder="1." data-index="0">
+                            <input type="text" class="grounding-input" placeholder="2." data-index="1">
+                            <input type="text" class="grounding-input" placeholder="3." data-index="2">
+                        </div>
+                        <div style="display: flex; gap: 12px;">
+                            <button class="btn btn-secondary" style="flex: 1;" onclick="prevGroundingStep(4)">← Atrás</button>
+                            <button class="btn btn-primary" style="flex: 2;" onclick="nextGroundingStep(2)">Continuar →</button>
+                        </div>
+                    </div>
+
+                    <div class="grounding-step" data-step="2">
+                        <div class="grounding-number">2</div>
+                        <p class="grounding-prompt">Nombra 2 cosas que puedas OLER</p>
+                        <div class="grounding-inputs">
+                            <input type="text" class="grounding-input" placeholder="1." data-index="0">
+                            <input type="text" class="grounding-input" placeholder="2." data-index="1">
+                        </div>
+                        <div style="display: flex; gap: 12px;">
+                            <button class="btn btn-secondary" style="flex: 1;" onclick="prevGroundingStep(3)">← Atrás</button>
+                            <button class="btn btn-primary" style="flex: 2;" onclick="nextGroundingStep(1)">Continuar →</button>
+                        </div>
+                    </div>
+
+                    <div class="grounding-step" data-step="1">
+                        <div class="grounding-number">1</div>
+                        <p class="grounding-prompt">Nombra 1 cosa que puedas SABOREAR</p>
+                        <div class="grounding-inputs">
+                            <input type="text" class="grounding-input" placeholder="1." data-index="0">
+                        </div>
+                        <div style="display: flex; gap: 12px;">
+                            <button class="btn btn-secondary" style="flex: 1;" onclick="prevGroundingStep(2)">← Atrás</button>
+                            <button class="btn btn-primary" style="flex: 2;" onclick="completeGrounding()">Completar ✓</button>
+                        </div>
+                    </div>
+
+                    <div class="grounding-step grounding-complete" data-step="complete">
+                        <div class="icon">🌟</div>
+                        <h3>¡Muy bien!</h3>
+                        <p style="color: var(--text-light); margin-top: 10px; font-size: 17px;">Te has anclado en el momento presente.</p>
+                        <button class="btn btn-primary btn-full mt-2" onclick="resetGrounding()">Comenzar de Nuevo</button>
+                    </div>
+
+                    <div class="grounding-progress">
+                        <div class="progress-dot active" data-step="5"></div>
+                        <div class="progress-dot" data-step="4"></div>
+                        <div class="progress-dot" data-step="3"></div>
+                        <div class="progress-dot" data-step="2"></div>
+                        <div class="progress-dot" data-step="1"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- THOUGHTS SECTION -->
+            <section id="thoughts" class="section">
+                <div class="two-column">
+                    <div class="card" id="thoughtInputCard">
+                        <h2 class="card-title"><span>💭</span> Reformulador de Pensamientos</h2>
+                        <p class="card-desc">Desafía los pensamientos negativos con preguntas guiadas. Transforma "no puedo" en "estoy aprendiendo".</p>
+
+                        <div id="thoughtInputArea">
+                            <label style="display: block; margin-bottom: 12px; font-size: 16px; color: var(--text-light); font-weight: 500;">
+                                ¿Qué tienes en mente? Escribe un pensamiento negativo:
+                            </label>
+                            <textarea class="thought-textarea" id="negativeThought" placeholder="Ejemplo: Nunca seré bueno en esto, siempre arruino todo..."></textarea>
+                            <button class="btn btn-primary btn-full mt-2" onclick="startReframing()">
+                                Ayúdame a Reformular
+                            </button>
+                        </div>
+
+                        <div class="reframe-result" id="reframeResult">
+                            <h4 style="margin-bottom: 20px; color: var(--text); font-size: 20px;">✨ Tu Pensamiento Reformulado</h4>
+                            <p style="font-size: 15px; color: var(--text-light); margin-bottom: 10px;">Pensamiento original:</p>
+                            <p id="originalThoughtDisplay" style="font-style: italic; margin-bottom: 25px; padding: 18px; background: rgba(255,255,255,0.6); border-radius: 12px; font-size: 16px; color: var(--text);"></p>
+                            
+                            <p style="font-size: 15px; color: var(--text-light); margin-bottom: 10px;">Pensamiento reformulado:</p>
+                            <p id="reframedThoughtDisplay" style="font-size: 20px; font-weight: 600; padding: 20px; background: white; border-radius: 12px; color: var(--primary-dark); line-height: 1.5;"></p>
+
+                            <button class="btn btn-primary btn-full mt-2" onclick="saveReframedThought()">
+                                Guardar en Mi Progreso
+                            </button>
+                            <button class="btn btn-secondary btn-full mt-1" onclick="resetReframing()">
+                                Reformular Otro Pensamiento
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card" id="reframeQuestionsCard">
+                        <h3 style="font-size: 20px; margin-bottom: 20px; color: var(--text);">Preguntas Guiadas</h3>
+                        <p style="color: var(--text-light); margin-bottom: 25px;">Responde estas preguntas para ganar perspectiva:</p>
+
+                        <div class="reframe-questions" id="reframeQuestions">
+                            <div class="question-card">
+                                <h4>🔍 Verificación de Evidencia</h4>
+                                <p style="font-size: 15px; margin-bottom: 15px; color: var(--text-light);">¿Este pensamiento está basado en hechos o emociones? ¿Qué evidencia lo apoya o lo contradice?</p>
+                                <textarea class="thought-textarea" id="evidenceAnswer" placeholder="Los hechos son..." style="min-height: 80px;"></textarea>
+                            </div>
+
+                            <div class="question-card">
+                                <h4>👥 Perspectiva de un Amigo</h4>
+                                <p style="font-size: 15px; margin-bottom: 15px; color: var(--text-light);">¿Qué le dirías a un buen amigo que tuviera este pensamiento?</p>
+                                <textarea class="thought-textarea" id="friendAnswer" placeholder="Probablemente le diría..." style="min-height: 80px;"></textarea>
+                            </div>
+
+                            <div class="question-card">
+                                <h4>💡 Perspectiva Alternativa</h4>
+                                <p style="font-size: 15px; margin-bottom: 15px; color: var(--text-light);">¿Hay otra forma de ver esta situación?</p>
+                                <textarea class="thought-textarea" id="alternativeAnswer" placeholder="Otra perspectiva podría ser..." style="min-height: 80px;"></textarea>
+                            </div>
+
+                            <button class="btn btn-primary btn-full" onclick="finishReframing()">
+                                Ver Mi Pensamiento Reformulado
+                            </button>
+                            <button class="btn btn-secondary btn-full mt-1" onclick="resetReframing()">
+                                Comenzar de Nuevo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MOOD SECTION -->
+            <section id="mood" class="section">
+                <div class="two-column">
+                    <div class="card">
+                        <h2 class="card-title"><span>😊</span> Registro de Ánimo</h2>
+                        <p class="card-desc">Registra cómo te sientes. Los patrones nos ayudan a entendernos mejor.</p>
+
+                        <p style="text-align: center; margin-bottom: 15px; font-size: 17px; color: var(--text-light); font-weight: 500;">¿Cómo te sientes ahora mismo?</p>
+                        
+                        <div class="mood-selector">
+                            <div class="mood-option" data-mood="1" onclick="selectMood(1)">
+                                <span class="mood-emoji">😢</span>
+                                <span class="mood-label">Muy mal</span>
+                            </div>
+                            <div class="mood-option" data-mood="2" onclick="selectMood(2)">
+                                <span class="mood-emoji">😕</span>
+                                <span class="mood-label">Mal</span>
+                            </div>
+                            <div class="mood-option" data-mood="3" onclick="selectMood(3)">
+                                <span class="mood-emoji">😐</span>
+                                <span class="mood-label">Regular</span>
+                            </div>
+                            <div class="mood-option" data-mood="4" onclick="selectMood(4)">
+                                <span class="mood-emoji">🙂</span>
+                                <span class="mood-label">Bien</span>
+                            </div>
+                            <div class="mood-option" data-mood="5" onclick="selectMood(5)">
+                                <span class="mood-emoji">😄</span>
+                                <span class="mood-label">Muy bien</span>
+                            </div>
+                        </div>
+
+                        <div id="moodNoteArea" style="display: none;">
+                            <textarea class="thought-textarea" id="moodNote" placeholder="Agrega una nota sobre cómo te sientes (opcional)..."></textarea>
+                            <button class="btn btn-primary btn-full mt-2" onclick="saveMood()">Guardar Registro</button>
+                        </div>
+
+                        <div id="moodSaved" style="display: none; text-align: center; padding: 30px;">
+                            <span style="font-size: 64px;">✅</span>
+                            <p style="margin-top: 15px; color: var(--primary); font-weight: 600; font-size: 18px;">¡Ánimo guardado! Buen trabajo registrándote.</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="card-title" style="font-size: 20px;">Tu Semana de un Vistazo</h3>
+                        <p class="card-desc">Tus patrones de ánimo recientes</p>
+                        <div class="mood-chart" id="moodChart">
+                            <div style="text-align: center; color: var(--text-light); font-size: 16px; padding: 60px 20px;">
+                                📊 Aún no hay datos. ¡Comienza a registrar tu ánimo para ver tus patrones!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- GRATITUDE SECTION -->
+            <section id="gratitude" class="section">
+                <div class="card">
+                    <h2 class="card-title"><span>🙏</span> Tarro de Gratitud</h2>
+                    <p class="card-desc">Llena tu tarro con momentos de gratitud. Las cosas pequeñas cuentan—el sol, una buena comida, una palabra amable.</p>
+
+                    <div class="gratitude-layout">
+                        <div class="jar-section">
+                            <div class="jar-visual">
+                                <div class="jar-fill" id="jarFill" style="height: 0%"></div>
+                                <div class="jar-label" id="jarLabel">Vacío</div>
+                            </div>
+                            <div class="gratitude-count">
+                                <span id="gratitudeCount">0</span> gratitudes
+                            </div>
+                        </div>
+
+                        <div>
+                            <input type="text" class="grounding-input" id="gratitudeInput" placeholder="Estoy agradecido por..." style="font-size: 18px; padding: 18px 24px;">
+                            <button class="btn btn-primary btn-full mt-2" onclick="addGratitude()" style="padding: 16px;">
+                                Agregar al Tarro ✨
+                            </button>
+
+                            <div class="gratitude-list mt-2" id="gratitudeList"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- WORRY SECTION -->
+            <section id="worry" class="section">
+                <div class="card">
+                    <h2 class="card-title"><span>🌳</span> Árbol de Preocupaciones</h2>
+                    <p class="card-desc">Una herramienta de decisión para ayudarte a manejar las preocupaciones. ¿Es algo que puedes controlar?</p>
+
+                    <div class="worry-step active" data-step="1">
+                        <p class="worry-question">¿Qué te preocupa ahora mismo?</p>
+                        <textarea class="thought-textarea" id="worryInput" placeholder="Describe tu preocupación..." style="max-width: 600px; margin: 0 auto 25px; display: block;"></textarea>
+                        <button class="btn btn-primary" style="padding: 16px 40px; font-size: 17px;" onclick="worryStep2()">
+                            Continuar
+                        </button>
+                    </div>
+
+                    <div class="worry-step" data-step="2">
+                        <p class="worry-question">¿Es esto algo sobre lo que tienes control?</p>
+                        <div class="worry-buttons">
+                            <button class="btn btn-primary worry-btn-large" onclick="worryYesControl()">
+                                ✓ Sí, puedo actuar
+                            </button>
+                            <button class="btn btn-secondary worry-btn-large" onclick="worryNoControl()">
+                                ✗ No, está fuera de mi control
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="worry-step" data-step="yes-control">
+                        <p class="worry-question">¿Cuál es un pequeño paso que puedes dar?</p>
+                        <div class="worry-result-box">
+                            <p style="font-size: 16px; color: var(--text-light); margin-bottom: 20px;">
+                                Cuando tenemos control, la <strong>acción</strong> es el antídoto contra la preocupación. ¿Cuál es el primer paso más pequeño?
+                            </p>
+                            <input type="text" class="grounding-input" id="actionStep" placeholder="Mi primer pequeño paso es...">
+                            <button class="btn btn-primary btn-full mt-2" onclick="saveActionPlan()">
+                                Comprometerme con Esta Acción
+                            </button>
+                        </div>
+                        <button class="btn btn-secondary btn-full mt-2" onclick="resetWorryTree()">
+                            Comenzar de Nuevo
+                        </button>
+                    </div>
+
+                    <div class="worry-step" data-step="no-control">
+                        <p class="worry-question">Soltar lo que no podemos controlar</p>
+                        <div class="worry-result-box">
+                            <p style="font-size: 17px; margin-bottom: 25px;">
+                                Algunas cosas están fuera de nuestro control. Aquí hay formas de liberar esta preocupación:
+                            </p>
+                            <div class="worry-action-list">
+                                <div class="worry-action-item">
+                                    <span style="font-size: 24px;">🌬️</span>
+                                    <span>Toma 3 respiraciones profundas</span>
+                                </div>
+                                <div class="worry-action-item">
+                                    <span style="font-size: 24px;">📝</span>
+                                    <span>Escribe la preocupación, luego déjala a un lado</span>
+                                </div>
+                                <div class="worry-action-item">
+                                    <span style="font-size: 24px;">🔄</span>
+                                    <span>Enfócate en lo que SÍ está en tu control</span>
+                                </div>
+                                <div class="worry-action-item">
+                                    <span style="font-size: 24px;">⏰</span>
+                                    <span>Programa un "tiempo de preocupación" específico si es necesario</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-full mt-2" onclick="startBreathingFromWorry()">
+                            Hacer un Ejercicio de Respiración
+                        </button>
+                        <button class="btn btn-secondary btn-full mt-1" onclick="resetWorryTree()">
+                            Comenzar de Nuevo
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- LEARN SECTION -->
+            <section id="learn" class="section">
+                <div class="distortion-grid">
+                    <div class="card">
+                        <h2 class="card-title"><span>📚</span> Distorsiones Cognitivas</h2>
+                        <p class="card-desc">Patrones de pensamiento poco útiles que todos tenemos. Aprende a identificarlos.</p>
+
+                        <div class="distortion-card">
+                            <div class="distortion-name">🔄 Pensamiento Todo o Nada</div>
+                            <div class="distortion-example">"Si no soy perfecto, soy un fracaso."</div>
+                            <p style="font-size: 15px; color: var(--text-light); margin-bottom: 12px;">
+                                Ver las cosas en categorías blanco y negro, sin términos medios.
+                            </p>
+                            <p class="distortion-fix">💡 Busca el área gris: "Soy humano y estoy aprendiendo."</p>
+                        </div>
+
+                        <div class="distortion-card">
+                            <div class="distortion-name">📉 Catastrofización</div>
+                            <div class="distortion-example">"Este dolor de cabeza significa algo terrible."</div>
+                            <p style="font-size: 15px; color: var(--text-light); margin-bottom: 12px;">
+                                Esperar que ocurra el peor escenario posible.
+                            </p>
+                            <p class="distortion-fix">💡 Pregunta: "¿Qué es lo más probable que ocurra?"</p>
+                        </div>
+
+                        <div class="distortion-card">
+                            <div class="distortion-name">👁️ Lectura de Mentes</div>
+                            <div class="distortion-example">"No respondió mi mensaje, debe estar enojado conmigo."</div>
+                            <p style="font-size: 15px; color: var(--text-light); margin-bottom: 12px;">
+                                Asumir que sabes lo que otros están pensando sin evidencia.
+                            </p>
+                            <p class="distortion-fix">💡 Considera explicaciones alternativas.</p>
+                        </div>
+
+                        <div class="distortion-card">
+                            <div class="distortion-name">📋 Afirmaciones Debería</div>
+                            <div class="distortion-example">"Debería ser siempre productivo."</div>
+                            <p style="font-size: 15px; color: var(--text-light); margin-bottom: 12px;">
+                                Tener reglas rígidas sobre cómo tú u otros "deberían" comportarse.
+                            </p>
+                            <p class="distortion-fix">💡 Cambia "debería" por "podría" o "preferiría".</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="card-title" style="font-size: 22px;">🎯 Quiz Rápido</h3>
+                        <p class="card-desc">¿Puedes identificar la distorsión?</p>
+                        
+                        <div id="quizContainer">
+                            <div class="distortion-example" style="padding: 25px; font-size: 18px; background: #f8faf8; border-radius: 16px; margin-bottom: 25px;">
+                                "Cometí un error en mi presentación. La arruiné por completo."
+                            </div>
+                            <div class="quiz-options">
+                                <button class="quiz-btn" onclick="checkAnswer(this, false)">Catastrofización</button>
+                                <button class="quiz-btn" onclick="checkAnswer(this, true)">Todo o Nada</button>
+                                <button class="quiz-btn" onclick="checkAnswer(this, false)">Lectura de Mentes</button>
+                                <button class="quiz-btn" onclick="checkAnswer(this, false)">Afirmación Debería</button>
+                            </div>
+                            <p id="quizFeedback" style="margin-top: 25px; text-align: center; font-weight: 600; font-size: 17px;"></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p style="font-size: 18px; margin-bottom: 10px;">🌿 MindLeaf</p>
+            <p>Herramientas TCC gratuitas para todos — Sin registro • Sin rastreo • Tus datos no salen de tu dispositivo</p>
+            <p style="margin-top: 15px; opacity: 0.7;">No reemplaza el cuidado profesional de salud mental.</p>
+        </footer>
+    </div>
+
+    <script>
+        // ===== STORAGE =====
+        const storage = {
+            get: (key) => {
+                try { return JSON.parse(localStorage.getItem('mindleaf_' + key)); } catch { return null; }
+            },
+            set: (key, value) => localStorage.setItem('mindleaf_' + key, JSON.stringify(value))
+        };
+
+        // ===== NAVIGATION =====
+        function navigateTo(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            document.querySelector(`.nav-btn[data-section="${sectionId}"]`)?.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', () => navigateTo(btn.dataset.section));
+        });
+
+        // ===== STREAK & TIPS =====
+        function updateStreak() {
+            const today = new Date().toDateString();
+            const lastVisit = storage.get('lastVisit');
+            let streak = storage.get('streak') || 0;
+            const lastStreakDate = storage.get('lastStreakDate');
+
+            if (lastVisit !== today) {
+                storage.set('lastVisit', today);
+                const yesterday = new Date();
+                yesterday.setDate(yesterday.getDate() - 1);
+                if (lastStreakDate === yesterday.toDateString()) streak++;
+                else if (lastStreakDate !== today) streak = 1;
+                storage.set('streak', streak);
+                storage.set('lastStreakDate', today);
+            }
+            document.getElementById('streakNumber').textContent = streak;
+        }
+
+        const tips = [
+            "Los pensamientos no son hechos. Son solo eventos mentales pasajeros.",
+            "No tienes que creer cada pensamiento que tienes.",
+            "El progreso no es lineal—los altibajos son normales.",
+            "Sé tan amable contigo mismo como lo serías con un buen amigo.",
+            "Una respiración profunda puede ser la pausa que necesitas.",
+            "Tus sentimientos son válidos, y pasarán.",
+            "Los pequeños pasos también son progreso.",
+            "Descansar también es ser productivo."
+        ];
+
+        function showDailyTip() {
+            const dayOfYear = Math.floor((new Date() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
+            document.getElementById('dailyTip').textContent = tips[dayOfYear % tips.length];
+        }
+
+        // ===== BREATHING =====
+        let breathingPattern = { inhale: 4000, hold: 4000, exhale: 4000 };
+        let breathingInterval;
+
+        function setBreathingPattern(pattern) {
+            // Stop current breathing if active
+            if (breathingInterval) {
+                stopBreathing();
+            }
+            
+            document.querySelectorAll('.technique-btn').forEach(b => b.classList.remove('active'));
+            document.querySelector(`[data-pattern="${pattern}"]`).classList.add('active');
+            const [inhale, hold, exhale] = pattern.split('-').map(Number);
+            breathingPattern = { inhale: inhale * 1000, hold: hold * 1000, exhale: exhale * 1000 };
+        }
+
+        function startBreathing() {
+            const circle = document.getElementById('breathingCircle');
+            const text = document.getElementById('breathingText');
+            const instruction = document.getElementById('breathingInstruction');
+            const btn = document.getElementById('startBreathing');
+            
+            btn.textContent = 'Detener';
+            btn.onclick = stopBreathing;
+            
+            function cycle() {
+                circle.style.transition = `transform ${breathingPattern.inhale}ms ease-in-out`;
+                circle.style.transform = 'scale(1.5)';
+                text.textContent = 'Inhala';
+                instruction.textContent = 'Respira lentamente...';
+                
+                setTimeout(() => {
+                    if (breathingPattern.hold > 0) {
+                        text.textContent = 'Mantén';
+                        instruction.textContent = 'Mantén la respiración...';
+                    }
+                    setTimeout(() => {
+                        circle.style.transition = `transform ${breathingPattern.exhale}ms ease-in-out`;
+                        circle.style.transform = 'scale(1)';
+                        text.textContent = 'Exhala';
+                        instruction.textContent = 'Suelta el aire lentamente...';
+                    }, breathingPattern.hold);
+                }, breathingPattern.inhale);
+            }
+            
+            cycle();
+            breathingInterval = setInterval(cycle, breathingPattern.inhale + breathingPattern.hold + breathingPattern.exhale);
+        }
+
+        function stopBreathing() {
+            clearInterval(breathingInterval);
+            const circle = document.getElementById('breathingCircle');
+            const btn = document.getElementById('startBreathing');
+            circle.style.transition = 'transform 0.5s ease';
+            circle.style.transform = 'scale(1)';
+            document.getElementById('breathingText').textContent = '¿Listo?';
+            document.getElementById('breathingInstruction').textContent = 'Presiona iniciar para comenzar';
+            btn.textContent = 'Iniciar Respiración';
+            btn.onclick = startBreathing;
+        }
+
+        // ===== GROUNDING =====
+        function showGroundingStep(step) {
+            document.querySelectorAll('.grounding-step').forEach(s => s.classList.remove('active'));
+            document.querySelector(`.grounding-step[data-step="${step}"]`)?.classList.add('active');
+            document.querySelectorAll('.progress-dot').forEach(d => d.classList.remove('active'));
+            if (typeof step === 'number') {
+                document.querySelectorAll('.progress-dot').forEach((d, i) => {
+                    if (5 - i >= step) d.classList.add('active');
+                });
+            }
+        }
+
+        function nextGroundingStep(nextStep) { showGroundingStep(nextStep); }
+        function prevGroundingStep(prevStep) { showGroundingStep(prevStep); }
+
+        function completeGrounding() {
+            showGroundingStep('complete');
+            document.querySelectorAll('.progress-dot').forEach(d => d.classList.add('active'));
+            saveStreak();
+        }
+
+        function resetGrounding() {
+            document.querySelectorAll('.grounding-input').forEach(i => i.value = '');
+            showGroundingStep(5);
+        }
+
+        // ===== REFRAMER =====
+        function startReframing() {
+            const thought = document.getElementById('negativeThought').value.trim();
+            if (!thought) { alert('Por favor escribe tu pensamiento primero.'); return; }
+            document.getElementById('thoughtInputArea').style.display = 'none';
+            document.getElementById('reframeQuestions').classList.add('active');
+            document.getElementById('reframeQuestionsCard').style.display = 'block';
+        }
+
+        function finishReframing() {
+            const original = document.getElementById('negativeThought').value;
+            const friendPerspective = document.getElementById('friendAnswer').value;
+            const alternative = document.getElementById('alternativeAnswer').value;
+            let reframed = friendPerspective || alternative || "Estoy trabajando para ver esto de otra manera.";
+            
+            document.getElementById('originalThoughtDisplay').textContent = original;
+            document.getElementById('reframedThoughtDisplay').textContent = reframed;
+            document.getElementById('reframeQuestionsCard').style.display = 'none';
+            document.getElementById('reframeResult').classList.add('active');
+        }
+
+        function resetReframing() {
+            document.getElementById('negativeThought').value = '';
+            document.getElementById('evidenceAnswer').value = '';
+            document.getElementById('friendAnswer').value = '';
+            document.getElementById('alternativeAnswer').value = '';
+            document.getElementById('thoughtInputArea').style.display = 'block';
+            document.getElementById('reframeQuestions').classList.remove('active');
+            document.getElementById('reframeResult').classList.remove('active');
+            document.getElementById('reframeQuestionsCard').style.display = 'block';
+        }
+
+        function saveReframedThought() {
+            const reframedThoughts = storage.get('reframedThoughts') || [];
+            reframedThoughts.push({
+                original: document.getElementById('negativeThought').value,
+                reframed: document.getElementById('reframedThoughtDisplay').textContent,
+                date: new Date().toISOString()
+            });
+            storage.set('reframedThoughts', reframedThoughts);
+            alert('¡Guardado en tu progreso!');
+            resetReframing();
+            saveStreak();
+        }
+
+        // ===== MOOD =====
+        let selectedMood = null;
+
+        function selectMood(mood) {
+            selectedMood = mood;
+            document.querySelectorAll('.mood-option').forEach(o => o.classList.remove('selected'));
+            document.querySelector(`.mood-option[data-mood="${mood}"]`).classList.add('selected');
+            document.getElementById('moodNoteArea').style.display = 'block';
+        }
+
+        function saveMood() {
+            if (!selectedMood) return;
+            const moods = storage.get('moods') || [];
+            moods.push({ mood: selectedMood, note: document.getElementById('moodNote').value, date: new Date().toISOString() });
+            if (moods.length > 30) moods.shift();
+            storage.set('moods', moods);
+            
+            document.getElementById('moodNoteArea').style.display = 'none';
+            document.getElementById('moodSaved').style.display = 'block';
+            
+            setTimeout(() => {
+                document.getElementById('moodSaved').style.display = 'none';
+                document.querySelectorAll('.mood-option').forEach(o => o.classList.remove('selected'));
+                document.getElementById('moodNote').value = '';
+                selectedMood = null;
+                updateMoodChart();
+            }, 2000);
+            saveStreak();
+        }
+
+        function updateMoodChart() {
+            const moods = storage.get('moods') || [];
+            const chart = document.getElementById('moodChart');
+            if (moods.length === 0) {
+                chart.innerHTML = '<div style="text-align: center; color: var(--text-light); font-size: 16px; padding: 60px 20px;">📊 Aún no hay datos. ¡Comienza a registrar tu ánimo para ver tus patrones!</div>';
+                return;
+            }
+            const last7 = moods.slice(-7);
+            const emojis = ['', '😢', '😕', '😐', '🙂', '😄'];
+            chart.innerHTML = last7.map(m => `<div class="mood-bar" style="height: ${m.mood * 20}%" data-emoji="${emojis[m.mood]}"></div>`).join('');
+        }
+
+        // ===== GRATITUDE =====
+        function updateJar() {
+            const gratitudes = storage.get('gratitudes') || [];
+            const count = gratitudes.length;
+            const fillPercent = Math.min(count * 5, 100);
+            document.getElementById('gratitudeCount').textContent = count;
+            document.getElementById('jarFill').style.height = fillPercent + '%';
+            const labels = ['Vacío', 'Llenándose', 'Creciendo', 'Medio Lleno', 'Casi Lleno', '¡Rebosando!'];
+            document.getElementById('jarLabel').textContent = labels[Math.min(Math.floor(count / 4), 5)] || '¡Rebosando!';
+            
+            const list = document.getElementById('gratitudeList');
+            list.innerHTML = gratitudes.slice(-10).reverse().map(g => 
+                `<div class="gratitude-item"><span>🌿</span><span>${g.text}</span></div>`
+            ).join('');
+        }
+
+        function addGratitude() {
+            const input = document.getElementById('gratitudeInput');
+            const text = input.value.trim();
+            if (!text) return;
+            const gratitudes = storage.get('gratitudes') || [];
+            gratitudes.push({ text, date: new Date().toISOString() });
+            storage.set('gratitudes', gratitudes);
+            input.value = '';
+            updateJar();
+            saveStreak();
+        }
+
+        // ===== WORRY TREE =====
+        function showWorryStep(step) {
+            document.querySelectorAll('.worry-step').forEach(s => s.classList.remove('active'));
+            document.querySelector(`.worry-step[data-step="${step}"]`)?.classList.add('active');
+        }
+
+        function worryStep2() {
+            if (!document.getElementById('worryInput').value.trim()) { alert('Por favor describe tu preocupación primero.'); return; }
+            showWorryStep(2);
+        }
+
+        function worryYesControl() { showWorryStep('yes-control'); }
+        function worryNoControl() { showWorryStep('no-control'); }
+
+        function saveActionPlan() {
+            if (!document.getElementById('actionStep').value.trim()) { alert('Por favor escribe tu paso de acción.'); return; }
+            const actions = storage.get('actionPlans') || [];
+            actions.push({ worry: document.getElementById('worryInput').value, action: document.getElementById('actionStep').value, date: new Date().toISOString() });
+            storage.set('actionPlans', actions);
+            alert('¡Plan de acción guardado! Tú puedes.');
+            resetWorryTree();
+            saveStreak();
+        }
+
+        function startBreathingFromWorry() { navigateTo('breathe'); resetWorryTree(); }
+        function resetWorryTree() {
+            document.getElementById('worryInput').value = '';
+            document.getElementById('actionStep').value = '';
+            showWorryStep(1);
+        }
+
+        // ===== QUIZ =====
+        function checkAnswer(btn, isCorrect) {
+            document.querySelectorAll('.quiz-btn').forEach(b => {
+                b.disabled = true;
+                if (b === btn) b.classList.add(isCorrect ? 'correct' : 'wrong');
+                else if (!isCorrect && b.onclick.toString().includes('true')) b.classList.add('correct');
+            });
+            document.getElementById('quizFeedback').textContent = isCorrect 
+                ? '✅ ¡Correcto! Esto es pensamiento Todo o Nada—ver las cosas como éxito total o fracaso total.' 
+                : '❌ No exactamente. Esto es pensamiento Todo o Nada.';
+            document.getElementById('quizFeedback').style.color = isCorrect ? 'var(--primary)' : '#e74c3c';
+        }
+
+        // ===== UTILS =====
+        function saveStreak() {
+            storage.set('lastStreakDate', new Date().toDateString());
+            updateStreak();
+        }
+
+        // ===== INIT =====
+        document.addEventListener('DOMContentLoaded', () => {
+            updateStreak();
+            showDailyTip();
+            updateJar();
+            updateMoodChart();
+            document.getElementById('reframeQuestions').classList.remove('active');
+        });
+
+        // ===== SERVICE WORKER =====
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('data:text/javascript,' + encodeURIComponent(
+                `self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(clients.claim()));self.addEventListener('fetch',e=>e.respondWith(fetch(e.request).catch(()=>new Response('Offline'))));`
+            )).catch(()=>{});
+        }
+    </script>
+</body>
+</html>
